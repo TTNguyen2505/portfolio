@@ -1,26 +1,122 @@
 @import 'tailwindcss';
+@import '../styles/tokens.css';
 
-:root {
-    --background: #ffffff;
-    --foreground: #171717;
-}
-
+/* Inline references resolve on the element, including inside nested themes. */
 @theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --font-sans: var(--font-geist-sans);
-    --font-mono: var(--font-geist-mono);
+    --color-canvas: var(--bg-page);
+    --color-panel: var(--bg-container);
+    --color-raised: var(--bg-container-high);
+    --color-ink: var(--text-primary);
+    --color-muted: var(--text-secondary);
+    --color-outline: var(--border-strong);
+    --color-line: var(--border-subtle);
+    --color-accent: var(--bg-accent);
+    --color-accent-pressed: var(--bg-accent-pressed);
+    --color-accent-subtle: var(--bg-accent-subtle);
+    --color-on-accent: var(--text-on-accent);
+    --color-on-accent-subtle: var(--text-on-accent-subtle);
+    --color-selection: var(--bg-selection);
+    --color-selection-pressed: var(--bg-selection-pressed);
+    --color-on-selection: var(--text-on-selection);
+    --color-coral-cta: var(--bg-coral-cta);
+    --color-on-coral-cta: var(--text-on-coral-cta);
+    --color-error: var(--bg-error);
+    --color-on-error: var(--text-on-error);
+
+    --font-sans: var(--type-family-sans);
+    --font-mono: var(--type-family-mono);
+    --font-annotation: var(--type-family-annotation);
+    --text-display-lg: var(--type-hero);
+    --text-display-lg--line-height: var(--leading-display);
+    --text-display-lg--letter-spacing: var(--tracking-display);
+    --text-display-lg--font-weight: var(--type-weight-heading);
+    --text-headline-lg: var(--type-headline-lg);
+    --text-headline-lg--line-height: var(--leading-headline-lg);
+    --text-headline-lg--letter-spacing: var(--tracking-headline-lg);
+    --text-headline-lg--font-weight: var(--type-weight-heading);
+    --text-headline-md: var(--type-headline-md);
+    --text-headline-md--line-height: var(--leading-headline-md);
+    --text-headline-md--letter-spacing: var(--tracking-headline-md);
+    --text-headline-md--font-weight: var(--type-weight-heading);
+    --text-title-lg: var(--type-title-lg);
+    --text-title-lg--line-height: var(--leading-title-lg);
+    --text-title-lg--letter-spacing: var(--tracking-title-lg);
+    --text-title-lg--font-weight: var(--type-weight-heading);
+    --text-body-lg: var(--type-body-lg);
+    --text-body-lg--line-height: var(--leading-body-lg);
+    --text-body-lg--font-weight: var(--type-weight-body);
+    --text-body-md: var(--type-body-md);
+    --text-body-md--line-height: var(--leading-body-md);
+    --text-body-md--font-weight: var(--type-weight-body);
+    --text-label-md: var(--type-label-md);
+    --text-label-md--line-height: var(--leading-label-md);
+    --text-label-md--font-weight: var(--type-weight-label);
+    --text-label-sm: var(--type-label-sm);
+    --text-label-sm--line-height: var(--leading-label-sm);
+    --text-label-sm--letter-spacing: var(--tracking-label-sm);
+    --text-label-sm--font-weight: var(--type-weight-label);
+    --text-mono-sm: var(--type-mono-sm);
+    --text-mono-sm--line-height: var(--leading-mono-sm);
+    --text-mono-sm--letter-spacing: var(--tracking-mono-sm);
+    --text-mono-sm--font-weight: var(--type-weight-label);
+    --text-annotation: var(--type-annotation);
+    --text-annotation--line-height: var(--leading-annotation);
+    --text-annotation--font-weight: var(--type-weight-label);
+
+    --spacing: var(--seed-space-unit);
+    --spacing-gutter: var(--page-gutter);
+    --spacing-section: var(--section-gap-y);
+    --spacing-comparison: var(--comparison-gap);
+    --spacing-label: var(--label-gap);
+    --spacing-card: var(--card-padding);
+    --spacing-card-gap: var(--card-gap);
+    --spacing-card-inset: var(--card-inset);
+    --container-page: var(--container-max);
+    --container-reading: var(--reading-max);
+    --radius-media: var(--media-radius);
+    --radius-card: var(--card-radius);
+    --radius-card-inner: max(0px, calc(var(--card-radius) - var(--card-inset)));
+    --radius-control: var(--control-radius);
+    --radius-showcase: var(--showcase-radius);
+    --shadow-card: var(--elevation-card);
+    --shadow-overlay: var(--elevation-overlay);
+    --ease-state: var(--motion-ease-state);
+    --ease-enter: var(--motion-ease-enter);
+    --default-transition-duration: var(--motion-state-duration);
+    --default-transition-timing-function: var(--motion-ease-state);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
+@utility text-mono-sm {
+    font-family: var(--type-family-mono);
+}
+
+@utility text-annotation {
+    font-family: var(--type-family-annotation);
+}
+
+@utility grid-cols-comparison {
+    grid-template-columns: repeat(min(var(--comparison-columns), var(--item-count, 3)), minmax(0, 1fr));
+}
+
+@utility delay-sequence {
+    transition-delay: clamp(0ms, calc(var(--item-index, 0) * var(--motion-sequence-step)), var(--motion-sequence-max));
+}
+
+@layer base {
+    body,
+    [data-theme='light'],
+    [data-theme='dark'] {
+        background-color: var(--bg-page);
+        color: var(--text-primary);
     }
-}
 
-body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    body {
+        @apply font-sans text-body-md;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
 }
