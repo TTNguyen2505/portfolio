@@ -23,7 +23,7 @@ The extended palette includes `primary-40` (#5E32F5), `primary-90` (#E6DEFF), `s
 
 ## Typography
 
-Use **Inter** with Vietnamese glyph support for headings, body text, and labels. Use **Source Code Pro** for index numbers and technical metadata. Reserve **Caveat** for short handwritten notes beside images. Set prices, terms, and instructions in Inter. Left-align long passages and break headings at natural phrase boundaries.
+Use **Inter** with Vietnamese glyph support for headings, body text, and labels. Use **JetBrains Mono** for index numbers, code, and technical metadata. Reserve **Caveat** for short handwritten notes beside images. Set prices, terms, and instructions in Inter. Left-align long passages and break headings at natural phrase boundaries.
 
 The three middle columns give font size and line height, weight, and letter spacing. Dimensions are in pixels at the browser's default font size and can be implemented in rem.
 
