@@ -1,6 +1,6 @@
 # About Page Content — Personal Portfolio
 
-This document defines the English-first bilingual copy (`EN` primary, `VI` secondary), temporary placeholder assets, and a 7-year engineering roadmap for the **About** page (`/about`). It is structured to map directly into the centralized single-file configuration (`data/portfolio.ts`) without any styling definitions.
+This document defines the English-first bilingual copy (`EN` primary, `VI` secondary), temporary placeholder assets, and a 7-year engineering roadmap for the **About** page (`/about`). It is structured to map directly into `src/content/profile.ts`, `src/content/roadmap.ts`, and `src/messages/{en,vi}.json` without any styling definitions.
 
 ## 1. Page Header & Introduction (`#about-intro`)
 

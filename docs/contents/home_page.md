@@ -1,6 +1,6 @@
 # Home Page Content — Personal Portfolio
 
-This document defines the English-first bilingual copy (`EN` primary, `VI` secondary), temporary placeholder assets, and navigation actions for the **Home** page (`/`). It is structured to match the finalized Hero, Featured Projects, About Me, and Footer sections.
+This document defines the English-first bilingual copy (`EN` primary, `VI` secondary), temporary placeholder assets, and navigation actions for the **Home** page (`/`). It is structured to match the finalized Hero, Featured Projects, About Me, and Footer sections, mapping into `src/content/profile.ts`, `src/content/projects.ts`, and `src/messages/{en,vi}.json`.
 
 ---
 
@@ -21,7 +21,7 @@ Core identity and contact data displayed on the Home page and reused across `Abo
 - **Email:** `trtrnguyen2505@gmail.com`
 - **GitHub:** `https://github.com/TTNguyen2505` (Username: `TTNguyen2505`)
 - **LinkedIn:** _(Pending — shown as `LinkedIn (Soon)` / placeholder until URL is available)_
-- **Phone (for vCard):** `(+84) 386 093 067`
+- **Phone (for vCard):** _(Omitted from public data and default vCard until explicitly approved)_
 - **Resume / CV File:** `/files/Tran-Trong-Nguyen-CV.pdf`
 
 ---
@@ -77,16 +77,16 @@ Four primary navigation links accompanied by a language toggle (`EN` default / `
     - **VI:** `2 dự án tiêu biểu sẵn sàng khám phá`
 - **Layout:** Fanned card deck with tilted side preview cards flanking a central highlighted showcase card (interactive card switching on Desktop/Tablet; touch-swipeable fanned deck on Mobile).
 
-#### Project Card 1: Object-Oriented Programming (OOP) Project
+#### Project Card 1: WordSprint
 
-- **Anchor ID:** `oop-project` (Links directly to `/projects#oop-project`)
+- **Anchor ID:** `wordsprint` (Links directly to `/projects#wordsprint`)
 - **Project Title:**
-    - **EN:** Object-Oriented Programming (OOP) Project _(Replace with specific topic title later)_
-    - **VI:** Đồ án Lập trình hướng đối tượng (OOP)
+    - **EN:** WordSprint
+    - **VI:** WordSprint
 - **Role Summary (1 sentence):**
-    - **EN:** Led overall project planning, class architecture design, and initial repository setup for the team.
-    - **VI:** Chịu trách nhiệm lên kế hoạch tổng thể, thiết kế cấu trúc lớp và khởi tạo nền tảng mã nguồn cho nhóm.
-- **Image Asset (Temporary Placeholder):** `/images/placeholders/oop-diagram.png` _(UML class diagram or application screenshot)_.
+    - **EN:** Selected the hybrid C++20/Qt 6 + React stack, designed the UI/UX, set team conventions, and built frontend components connected via Qt WebChannel.
+    - **VI:** Lựa chọn kiến trúc lai C++20/Qt 6 + React, thiết kế UI/UX, thiết lập quy ước nhóm và xây dựng giao diện kết nối qua Qt WebChannel.
+- **Image Asset (Temporary Placeholder):** `/images/placeholders/wordsprint-preview.png` _(Gameplay screen showing puzzle cards, countdown timer, and stage HUD)_.
 
 #### Project Card 2: Personal Portfolio &amp; NFC Digital Card
 
@@ -95,9 +95,9 @@ Four primary navigation links accompanied by a language toggle (`EN` default / `
     - **EN:** Personal Portfolio &amp; NFC Digital Card
     - **VI:** Portfolio cá nhân &amp; Danh thiếp số NFC
 - **Role Summary (1 sentence):**
-    - **EN:** Architected a bilingual, single-file configuration system and a Next.js template enabling teammates to fork and customize effortlessly.
-    - **VI:** Thiết kế kiến trúc dữ liệu tập trung song ngữ và nền tảng Next.js giúp các thành viên trong nhóm dễ dàng fork và cá nhân hóa.
-- **Image Asset (Temporary Placeholder):** `/images/placeholders/portfolio-preview.png` _(Homepage preview or data architecture diagram)_.
+    - **EN:** Built a bilingual Next.js portfolio with `next-intl`, layered `src/content/` and `src/messages/` data, Osmo Editorial design tokens, and a `/contact` NFC vCard flow.
+    - **VI:** Xây dựng portfolio Next.js song ngữ với `next-intl`, dữ liệu tách lớp `src/content/` và `src/messages/`, hệ thống design token Osmo Editorial và luồng danh thiếp số NFC/vCard tại `/contact`.
+- **Image Asset (Temporary Placeholder):** `/images/placeholders/portfolio-preview.png` _(Homepage preview or digital business card preview)_.
 - **Secondary Action (CTA):**
     - **EN:** `View all projects →`
     - **VI:** `Xem tất cả dự án →`
