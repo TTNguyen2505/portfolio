@@ -6,8 +6,11 @@
     --color-canvas: var(--bg-page);
     --color-panel: var(--bg-container);
     --color-raised: var(--bg-container-high);
+    --color-inverse: var(--bg-inverse);
+    --color-on-inverse: var(--text-on-inverse);
     --color-ink: var(--text-primary);
     --color-muted: var(--text-secondary);
+    --color-accent-ink: var(--text-accent);
     --color-outline: var(--border-strong);
     --color-line: var(--border-subtle);
     --color-accent: var(--bg-accent);
@@ -77,6 +80,7 @@
     --radius-card: var(--card-radius);
     --radius-card-inner: max(0px, calc(var(--card-radius) - var(--card-inset)));
     --radius-control: var(--control-radius);
+    --radius-control-rect: var(--control-radius-rect);
     --radius-showcase: var(--showcase-radius);
     --shadow-card: var(--elevation-card);
     --shadow-overlay: var(--elevation-overlay);
