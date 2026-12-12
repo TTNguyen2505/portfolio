@@ -24,7 +24,8 @@ test.beforeEach(async ({page}) => {
             <div class="duration-(--motion-lift-duration)"></div>
             <div class="duration-(--motion-enter-duration) delay-sequence" style="--item-index: 1"></div>
         `
-        document.body.prepend(sample)
+        // Leave the server-rendered tree in place while React hydrates the page.
+        document.body.append(sample)
         document.documentElement.lang = 'en'
         return document.fonts.ready.then(() => undefined)
     })

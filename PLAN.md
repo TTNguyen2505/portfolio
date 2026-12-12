@@ -192,24 +192,33 @@ UI Components
 
 **Thời gian:** 2–3 ngày
 
-Xây dựng component từ nhỏ đến lớn.
+Xây dựng **15 component dùng chung** theo [hướng dẫn Next.js UI](./docs/nextjs-ui.md). Các phần chỉ phục vụ một trang được triển khai cùng trang đó ở Phase 4–7.
 
-| Tầng      | Component                                                         |
-| --------- | ----------------------------------------------------------------- |
-| UI        | Button, IconButton, Badge, Tag, Heading, Divider, Container, Icon |
-| Composite | ProjectCard, MediaFrame, SocialLinks, TimelineItem, ProfileCard   |
-| Layout    | Navbar, MobileMenu, LanguageSwitcher, Footer, BackToTop           |
+| Tầng      | Số lượng | Component                                                         |
+| --------- | -------- | ----------------------------------------------------------------- |
+| UI        | 8        | Button, IconButton, Badge, Tag, Heading, Divider, Container, Icon |
+| Composite | 3        | ProjectCard, MediaFrame, SocialLinks                              |
+| Layout    | 4        | Navbar, MobileMenu, LanguageSwitcher, Footer                      |
 
-- [ ] Navbar dạng pill theo wireframe.
-- [ ] Mobile menu dạng slide-over, hỗ trợ đóng bằng Escape và quản lý focus.
-- [ ] Trạng thái điều hướng hiện tại.
-- [ ] Footer có thông tin cá nhân, liên kết và wordmark.
-- [ ] Khung ảnh tạm theo wireframe.
-- [ ] Focus, hover, active và disabled states.
+**UI và Composite**
 
-Ưu tiên Server Components. Chỉ sử dụng Client Components tại những vị trí cần tương tác hoặc browser API.
+- [ ] Dùng `Button` cho thao tác và `Link` hoặc `<a>` cho điều hướng. Dùng chung kiểu hiển thị CTA, gồm cả dạng pill có mũi tên trong vòng tròn.
+- [ ] Dùng `Badge` cho trạng thái và nhãn trên tiêu đề, `Tag` cho công nghệ. Hỗ trợ đường phân cách ngang, dọc và nét đứt bằng `Divider`.
+- [ ] Dùng `ProjectCard` để trình bày thông tin dự án. Home quản lý cách xếp thẻ và liên kết, Projects quản lý trạng thái chọn và cập nhật preview.
+- [ ] Dùng `MediaFrame` cho ảnh thật và khung ảnh tạm. Section cha quyết định góc nghiêng, vị trí và nội dung đặt trên ảnh.
+- [ ] Cho phép `SocialLinks` hiển thị biểu tượng kèm nhãn, chỉ biểu tượng hoặc chỉ chữ. Khi ẩn nhãn, giữ tên liên kết cho trình đọc màn hình. Hiển thị trạng thái chờ nếu chưa có URL.
+- [ ] Kiểm tra các trạng thái hover, focus, active và disabled. Mọi `IconButton` đều có tên mô tả hành động bằng ngôn ngữ hiện tại.
 
-**Điều kiện hoàn thành:** Bốn trang dùng chung layout, điều hướng đầy đủ bằng chuột, bàn phím và cảm ứng.
+**App Shell**
+
+- [ ] `Navbar` dạng pill hiển thị bốn liên kết, vạch ngăn và `LanguageSwitcher` trên desktop và tablet. Trên mobile, giữ bộ chuyển ngôn ngữ cạnh nút mở menu trên cả bốn trang.
+- [ ] `MobileMenu` mở dạng slide-over toàn chiều rộng, giữ focus trong menu, đóng bằng Escape hoặc nút đóng và trả focus về nút mở. Đánh dấu trang hiện tại trong cả hai kiểu điều hướng.
+- [ ] `LanguageSwitcher` hiển thị ngôn ngữ đang chọn và giữ nguyên trang, query và hash khi đổi EN ↔ VI.
+- [ ] `Footer` gồm lời kết, thông tin cá nhân, nhóm điều hướng và liên hệ, wordmark, thanh bản quyền và giờ địa phương (UTC+7). Đặt liên kết về `#top` kèm `Icon` và nhãn ngay trong footer.
+
+Giữ chi tiết đơn giản trong component cha. Khi chỉ khác cách trình bày, ưu tiên biến thể hoặc utility sẵn có. Tách component nội bộ trong `src/components/sections/<trang>/` khi cấu trúc lặp lại hoặc có logic tương tác riêng. Ưu tiên Server Components và chỉ dùng Client Components khi cần tương tác hoặc browser API.
+
+**Điều kiện hoàn thành:** Cả bốn trang dùng chung layout. Kiểm tra theo [hướng dẫn review UI](./docs/ui-review.md) trên desktop, tablet và mobile ở cả EN và VI. Người dùng có thể điều hướng, đổi ngôn ngữ và trở về đầu trang bằng chuột, bàn phím hoặc cảm ứng.
 
 ### Phase 4 — Home Page
 
@@ -220,22 +229,22 @@ Triển khai theo [đặc tả Home](./docs/contents/home_page.md) và các wire
 **Hero**
 
 - [ ] Tên, vị trí ứng tuyển, địa điểm và phần giới thiệu.
-- [ ] Khung ảnh đại diện, thông tin UTC2 và trích dẫn.
-- [ ] Liên kết mạng xã hội.
-- [ ] Nút cuộn đến Featured Projects.
+- [ ] Dùng `MediaFrame` cho ảnh đại diện. Đặt thông tin UTC2 và trích dẫn trên ảnh ở màn hình rộng, xếp bên dưới ảnh trên mobile.
+- [ ] Dùng `SlideIndicator` nội bộ của Home để hiển thị vị trí ảnh bằng các chấm và bộ đếm (ví dụ `1 / 3`).
+- [ ] Dùng `SocialLinks` kèm nhãn trên desktop và tablet, chỉ hiện biểu tượng trên mobile.
+- [ ] Liên kết cuộn đến `#featured-projects`.
 
 **Featured Projects**
 
-- [ ] Bộ thẻ xếp chồng dạng quạt.
+- [ ] Xếp các `ProjectCard` dạng quạt. Dùng `text-annotation` và mũi tên trang trí cho chú thích cạnh tiêu đề.
 - [ ] Hai dự án nổi bật WordSprint và Personal Portfolio.
-- [ ] Điều hướng bằng nút, bàn phím và swipe.
+- [ ] Điều hướng bằng nút, bàn phím và thao tác vuốt. Trên mobile, dùng lại `SlideIndicator` ở dạng chỉ hiện chấm để đánh dấu thẻ hiện tại.
 - [ ] Liên kết trực tiếp đến project tương ứng.
 - [ ] Nút xem toàn bộ dự án.
 
 **About Me**
 
-- [ ] Bố cục hình ảnh toàn chiều rộng.
-- [ ] Nội dung giới thiệu ngắn.
+- [ ] Bố cục hình ảnh toàn chiều rộng với `Badge`, tiêu đề và các đoạn giới thiệu ngắn đặt trực tiếp trong section.
 - [ ] Điều hướng đến trang About.
 
 **Điều kiện hoàn thành:** Người dùng có thể hiểu hồ sơ cá nhân, khám phá dự án và truy cập các trang tiếp theo từ Home.
@@ -253,12 +262,12 @@ Triển khai theo [đặc tả Projects](./docs/contents/projects_page.md).
 | Danh sách bên phải               | Danh sách cuộn tự nhiên      |
 | Chọn project để cập nhật preview | Hiển thị đầy đủ từng project |
 
-- [ ] Hiển thị ba dự án và thông tin công nghệ.
-- [ ] Cập nhật preview, vai trò và liên kết khi chọn hoặc focus dự án.
+- [ ] Dùng `ProjectCard` và `Tag` để hiển thị ba dự án cùng công nghệ. Phân biệt rõ trạng thái focus và trạng thái được chọn.
+- [ ] Khi chọn hoặc focus dự án trên desktop và tablet, cập nhật ảnh, vai trò và liên kết trong `ProjectPreview` của Sticky List. Trên mobile, hiển thị các chi tiết này ngay trong từng mục.
 - [ ] Đồng bộ project đang chọn với URL hash.
 - [ ] Hỗ trợ mở trực tiếp, reload và Back/Forward.
 - [ ] Giữ project đang chọn khi đổi ngôn ngữ.
-- [ ] Chỉ hiển thị liên kết mã nguồn và website hợp lệ.
+- [ ] Đặt liên kết mã nguồn và website ngay trong phần chi tiết dự án. Chỉ hiển thị liên kết có đích hợp lệ.
 
 Ví dụ luồng sử dụng:
 
@@ -278,9 +287,9 @@ Ví dụ luồng sử dụng:
 
 Triển khai theo [đặc tả About](./docs/contents/about_page.md).
 
-- [ ] Introduction với typography lớn và khung ảnh nghiêng.
-- [ ] How I Work với bố cục đảo chiều.
-- [ ] Timeline định hướng nghề nghiệp.
+- [ ] Dùng `Heading` cỡ lớn và `MediaFrame` nghiêng cho Introduction. Đảo chiều bố cục ở How I Work.
+- [ ] Dùng chung `AnnotatedAvatar` trong hai section của About để ghép khung tròn xếp lớp, mũi tên và chú thích `text-annotation`.
+- [ ] Tái sử dụng `TimelineItem` hiện có trong timeline của About. Mỗi mốc có số thứ tự, hình minh họa, khoảng thời gian, tiêu đề và mô tả. Timeline quản lý đường nối các mốc.
 - [ ] CTA liên hệ và xem CV.
 
 | Giai đoạn | Định hướng                           |
@@ -297,10 +306,10 @@ Triển khai theo [đặc tả About](./docs/contents/about_page.md).
 
 **Thời gian:** 1–2 ngày
 
-Thiết kế Contact theo hướng danh thiếp điện tử ưu tiên thiết bị di động, kế thừa hệ thống Osmo Editorial.
+Triển khai danh thiếp điện tử ưu tiên thiết bị di động theo [đặc tả Contact](./docs/contents/contact_page.md).
 
-- [ ] Khung ảnh đại diện, họ tên và vị trí nghề nghiệp.
-- [ ] Email, GitHub và thông tin liên hệ.
+- [ ] Tái sử dụng `ProfileCard` hiện có cho Contact, gồm ảnh đại diện, họ tên, vị trí nghề nghiệp, học vấn, địa điểm và múi giờ.
+- [ ] Dùng `SocialLinks` cho email, GitHub và trạng thái chờ cập nhật của LinkedIn.
 - [ ] Nút lưu danh bạ làm hành động chính.
 - [ ] Nút xem CV khi đã có PDF.
 - [ ] Tạo Route Handler `GET /contact.vcf`.
@@ -382,8 +391,8 @@ Chia công việc thành các nhánh nhỏ theo [CONTRIBUTING.md](./CONTRIBUTING
 | 01     | `chore/project-foundation`  | Chuẩn hóa tài liệu và tooling         |
 | 02     | `feature/i18n-routing`      | Routing, locale và dữ liệu            |
 | 03     | `feature/design-system`     | Tokens, fonts và Tailwind             |
-| 04     | `feature/ui-components`     | Component cơ sở                       |
-| 05     | `feature/app-shell`         | Navbar, Footer, Mobile Menu           |
+| 04     | `feature/ui-components`     | UI và Composite dùng chung            |
+| 05     | `feature/app-shell`         | Điều hướng, đổi ngôn ngữ và Footer    |
 | 06     | `feature/home-page`         | Home                                  |
 | 07     | `feature/projects-page`     | Projects                              |
 | 08     | `feature/about-page`        | About                                 |

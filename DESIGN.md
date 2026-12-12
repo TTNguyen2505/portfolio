@@ -21,6 +21,8 @@ Change the background where the subject changes. Charcoal suits an introduction 
 
 The extended palette includes `primary-40` (#5E32F5), `primary-90` (#E6DEFF), `secondary-90` (#9CFA5D), and `coral-cta` (#F2543D with #1F1E1C text). Violet is the default for a primary call to action (CTA). Reserve coral for a distinct decision and let one accent dominate the section. Use a neutral button when the image already carries strong color. Check every text and background pair where it appears, including hover and focus states. Indicate selection with a check mark, text, or a distinct border as well as color.
 
+Use `primary-40` on light surfaces and `primary-90` on dark surfaces for violet text and icons. Apply these colors to available social links and keep pending destinations muted. Give media placeholders a violet tint and keep the frame behind real images neutral. Mark the selected project with a lime check badge and a contrasting border. Show keyboard focus with a separate outer outline.
+
 ## Typography
 
 Use **Inter** with Vietnamese glyph support for headings, body text, and labels. Use **JetBrains Mono** for index numbers, code, and technical metadata. Reserve **Caveat** for short handwritten notes beside images. Set prices, terms, and instructions in Inter. Left-align long passages and break headings at natural phrase boundaries.

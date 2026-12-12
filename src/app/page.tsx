@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 export default function Home() {
     return (
@@ -56,6 +57,11 @@ export default function Home() {
                         Documentation
                     </a>
                 </div>
+                <Link
+                    className="mt-8 text-label-md text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    href="/components">
+                    Browse the component library
+                </Link>
             </main>
         </div>
     )

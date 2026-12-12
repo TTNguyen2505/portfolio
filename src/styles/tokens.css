@@ -116,8 +116,11 @@
     --bg-page: light-dark(var(--neutral-off-white), var(--neutral-charcoal));
     --bg-container: light-dark(var(--neutral-100), var(--neutral-800));
     --bg-container-high: light-dark(var(--neutral-white), var(--neutral-700));
+    --bg-inverse: light-dark(var(--neutral-charcoal), var(--neutral-off-white));
+    --text-on-inverse: light-dark(var(--neutral-white), var(--neutral-charcoal));
     --text-primary: light-dark(var(--neutral-charcoal), var(--neutral-off-white));
     --text-secondary: light-dark(var(--neutral-500), var(--neutral-300));
+    --text-accent: light-dark(var(--violet-600), var(--violet-100));
     --border-strong: light-dark(var(--neutral-400), var(--neutral-500));
     --border-subtle: light-dark(var(--neutral-200), var(--neutral-600));
 }
@@ -182,6 +185,7 @@
     --media-radius: var(--shape-base);
     --card-radius: var(--shape-lg);
     --control-radius: var(--shape-pill);
+    --control-radius-rect: var(--shape-md);
     --showcase-radius: var(--shape-arch);
     --elevation-card: none;
     --elevation-overlay: var(--shadow-layer-near), var(--shadow-layer-far);
@@ -197,7 +201,7 @@
 }
 
 /* Inter's stacked Vietnamese marks extend above the default heading line boxes. */
-html[lang='vi'] {
+[lang='vi'] {
     --leading-display: var(--line-vi);
     --leading-headline-lg: var(--line-vi);
     --leading-headline-md: var(--line-vi);
